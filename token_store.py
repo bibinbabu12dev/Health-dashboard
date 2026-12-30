@@ -1,8 +1,17 @@
 import os
 import requests
+import streamlit as st
 
-SUPABASE_URL = os.environ.get("https://zeffaomnyiciyiuadcne.supabase.co", "").rstrip("/")
-SUPABASE_SECRET_KEY = os.environ.get("sb_secret_dDuNlstEMKgVRTDonyr6-Q_Oq0enSm6", "")
+def _get_secret(key: str, default: str = "") -> str:
+    try:
+        if key in st.secrets:
+            return str(st.secrets[key])
+    except Exception:
+        pass
+    return os.environ.get(key, default)
+
+SUPABASE_URL = _get_secret("https://zeffaomnyiciyiuadcne.supabase.co").rstrip("/")
+SUPABASE_SECRET_KEY = _get_secret("sb_secret_dDuNlstEMKgVRTDonyr6-Q_Oq0enSm6")
 
 def _headers():
     return {
@@ -21,7 +30,7 @@ def load_tokens(provider: str = "strava") -> dict:
     return {
         "provider": provider,
         "access_token": "",
-        "refresh_token": os.environ.get("b79e4b3b2aa1c8b93cecdca3594aea5c053d8b88", ""),
+        "refresh_token": _get_secret("b79e4b3b2aa1c8b93cecdca3594aea5c053d8b88"),
         "expires_at": 0,
     }
 
