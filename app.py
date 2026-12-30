@@ -18,8 +18,8 @@ WEEKLY_STRENGTH_TARGET_HRS = float(os.environ.get("WEEKLY_STRENGTH_TARGET_HRS", 
 DAILY_STEPS_TARGET = int(os.environ.get("DAILY_STEPS_TARGET", 10000))
 DAILY_HYDRATION_TARGET_L = float(os.environ.get("DAILY_HYDRATION_TARGET_L", 3.5))
 
-STRAVA_CLIENT_ID = os.environ.get("315627", "")
-STRAVA_CLIENT_SECRET = os.environ.get("540daba6958a1310f1865a7cae215073b4425da7", "")
+STRAVA_CLIENT_ID = st.secrets.get("315627", os.environ.get("315627", ""))
+STRAVA_CLIENT_SECRET = st.secrets.get("540daba6958a1310f1865a7cae215073b4425da7", os.environ.get("540daba6958a1310f1865a7cae215073b4425da7", ""))
 
 def get_valid_access_token() -> str:
     tokens = load_tokens("strava")
